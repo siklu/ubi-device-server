@@ -1,0 +1,15 @@
+[Unit]
+Description=UBI device server
+DefaultDependencies=no
+Requires=systemd-udev-settle.service
+After=systemd-udev-settle.service
+
+[Service]
+# The server sends READY=1 when its socket listens, so a client ordered after
+# this unit can connect from its first moment.
+Type=notify
+ExecStart=/usr/bin/ubi-device-server
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
